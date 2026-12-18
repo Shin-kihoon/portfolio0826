@@ -58,6 +58,43 @@ export const PROJECTS_DATA: ProjectData[] = [
     links: [],
   },
   {
+    id: 'ai-governance-eval',
+    kind: 'analysis',
+    title: 'AI 거버넌스 — FDS·AML 모델 운영 전 평가 기준',
+    subtitle: '수협은행·중앙회 AI 거버넌스 실행전략 · 삼정KPMG 연계 캡스톤 · 팀 프로젝트',
+    period: '2026.11 – 2027.01 (진행 중)',
+    role: '지표 설계 · 실험 · 판정 규칙',
+    question:
+      'AI 위험평가 체크리스트는 모델 성능이 충분한지를 묻지만, 통과와 반려를 가를 숫자가 없다. 은행이 이상거래탐지(FDS)·자금세탁방지(AML) 모델을 운영에 내보내기 전에 쓸 지표, 측정 방법, 기준선을 데이터로 정하는 절차가 필요했다.\n\n수협 데이터는 외부 반출이 불가능해 공개·합성 데이터로 절차를 만들고, 실데이터가 들어오면 같은 절차로 기준값이 나오도록 설계했다.',
+    impact:
+      '모델 설정을 고정하고 학습 표본과 평가 기간만 바꿔 FDS 330회, AML 240회 반복. 성능 흔들림을 기간 안과 기간 사이로 분해해 단측 95% 예측하한을 기준선으로 제안했다. 한 기간만 보고 선을 그으면 정상 모델이 다른 기간에서 FDS 23%, AML 42% 탈락함을 확인.',
+    learnings: [
+      '학습하지 않은 모델이 기준선을 통과했다. 선 하나로는 나쁜 모델을 거르지 못한다는 걸 그때 알았고, 기본 모델과 비교하는 조건을 붙였다.',
+      '생성형 환각률 차이가 p = 0.0003으로 나왔는데, 지어냈다고 찍힌 30건을 다시 읽으니 절반이 질문 탓이었다. 정정하자 차이가 사라졌다(p = 0.18).',
+    ],
+    stack: ['Python', 'PyTorch', 'LightGBM', 'scikit-learn', 'pandas'],
+    metrics: [
+      { label: '반복 실험', value: 'FDS 330 · AML 240', note: '모델 고정 · 표본과 기간만 변경' },
+      { label: '재현율 하한', value: '35.2% · 30.3%', note: 'FDS · AML · 경보율 1%', highlight: true },
+      { label: '단일 기간 기준의 오판', value: '23% · 42%', note: '정상 모델 탈락률 · FDS · AML' },
+      { label: '노후화 검출', value: '89%', note: '10%p 하락 주입 시 · 헛경보 6%' },
+    ],
+    shots: [
+      {
+        src: 'shot-govern-lower.png',
+        caption:
+          '재현율 분포와 하한. 위는 반복 실험 전체의 분포와 기준선, 아래는 평가 기간별 30회. 공개·합성 데이터 기준 예시값.',
+      },
+    ],
+    contribution:
+      '팀 프로젝트 중 FDS 실험, 기준선 산식, 판정 규칙, 노후화·생성형 지표 실험 담당. AML 모델 설계와 데이터셋 변환은 다른 팀원 작업.',
+    limitation:
+      '모든 수치는 공개·합성 데이터 기준 예시값이며 수협 실측값이 아니다. 하한은 모델 자기 결과로 정한 선이라 업무상 최소 성능과 다르고, 95%는 직접 고른 값이다.',
+    links: [
+      { label: '코드 · 실험 기록', url: 'https://github.com/Shin-kihoon/financial-ai-eval-criteria', kind: 'repo' },
+    ],
+  },
+  {
     id: 'electricity-data',
     kind: 'research',
     title: '전기요금 국제 비교 자료 정제',
@@ -364,7 +401,7 @@ export const EDUCATION_LIST: EducationData[] = [
     status: '수료 예정',
     details: [
       '머신러닝·딥러닝, 자연어처리, 데이터베이스 실습 과정 이수',
-      '프로젝트 4건: 연봉닥터 · 모키 키오스크 · 디지털 팬 여권 · PetFinder',
+      '프로젝트 5건: AI 거버넌스 캡스톤 · 연봉닥터 · 모키 키오스크 · 디지털 팬 여권 · PetFinder',
     ],
   },
 ];
@@ -388,6 +425,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: '인과 추론', note: '공변량 매칭, 플라세보 검정, 누락변수 편의 진단' },
       { name: '머신러닝', note: '로지스틱 회귀, 랜덤포레스트, XGBoost, ROC-AUC·F1 평가' },
       { name: '다중공선성 진단', note: 'VIF, 조건수, 계층적 회귀' },
+      { name: '모델 검증', note: '반복 실험, 분산분해 예측하한, 주입 실험, 묶음 표준오차' },
     ],
   },
   {
